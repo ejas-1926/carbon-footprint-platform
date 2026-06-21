@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Footprint — understand, track & shrink your carbon</title>
+<meta name="description" content="Estimate your annual carbon footprint, see where it comes from, and get a personalised plan to bring it down." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#14241c;
+    --spruce:#16513a;
+    --moss:#2e9e6b;
+    --teal:#1f7a6b;
+    --ember:#e0823c;
+    --coral:#d75a4a;
+    --dust:#6e8ba8;
+    --haze:#6e7d76;
+    --line:#e1e8e1;
+    --card:#ffffff;
+    --bg:#f4f7f3;
+    --bg2:#eef3ee;
+    --good:#2e9e6b;
+    --shadow:0 1px 2px rgba(20,36,28,.04),0 8px 24px -12px rgba(20,36,28,.18);
+    --r:18px;
+    --font-d:"Bricolage Grotesque",-apple-system,Segoe UI,Roboto,sans-serif;
+    --font-b:"Inter",-apple-system,Segoe UI,Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--font-b);line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(120% 80% at 100% 0%,#eaf3ec 0%,rgba(234,243,236,0) 55%);
+  }
+  h1,h2,h3{font-family:var(--font-d);margin:0;letter-spacing:-.02em;line-height:1.05}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+  /* header */
+  header.top{padding:26px 0 8px}
+  .brandrow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:11px;font-family:var(--font-d);font-weight:800;font-size:20px;color:var(--spruce)}
+  .mark{width:30px;height:30px;flex:0 0 auto}
+  .pill{font-size:12.5px;color:var(--haze);border:1px solid var(--line);background:var(--card);padding:6px 12px;border-radius:999px;font-weight:500}
+
+  /* hero */
+  .hero{padding:34px 0 18px;max-width:760px}
+  .eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+  .hero h1{font-size:clamp(34px,6vw,58px);font-weight:700;color:var(--ink)}
+  .hero h1 em{font-style:normal;color:var(--spruce);position:relative}
+  .hero p{font-size:clamp(16px,2.4vw,18.5px);color:var(--haze);margin-top:16px;max-width:560px}
+
+  /* layout */
+  .grid{display:grid;grid-template-columns:1fr;gap:22px;padding:14px 0 70px;align-items:start}
+  @media(min-width:980px){.grid{grid-template-columns:minmax(0,1fr) 430px;gap:30px}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+  .panel{padding:8px 4px}
+
+  /* input sections */
+  .sec{padding:22px 22px 6px;border-bottom:1px solid var(--line)}
+  .sec:last-child{border-bottom:0;padding-bottom:22px}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .sec-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:0 0 auto;color:#fff}
+  .sec-head h3{font-size:18px;font-weight:700}
+  .sec-head .sub{font-size:13px;color:var(--haze);margin-top:2px}
+
+  .field{margin-bottom:18px}
+  .field > label{display:block;font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:9px}
+  .field .hint{font-weight:400;color:var(--haze);font-size:12.5px}
+
+  /* segmented */
+  .seg{display:flex;flex-wrap:wrap;gap:8px}
+  .seg button{
+    font-family:var(--font-b);font-size:13.5px;font-weight:500;color:var(--ink);
+    background:var(--bg2);border:1px solid transparent;border-radius:11px;padding:9px 13px;cursor:pointer;
+    transition:background .15s,color .15s,border-color .15s,transform .05s}
+  .seg button:hover{background:#e6ede7}
+  .seg button:active{transform:translateY(1px)}
+  .seg button[aria-pressed="true"]{background:var(--spruce);color:#fff;border-color:var(--spruce)}
+  .seg button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+  /* slider rows */
+  .slide-row{display:flex;align-items:center;gap:14px}
+  input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;background:var(--bg2);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:var(--spruce);border:3px solid #fff;box-shadow:0 1px 4px rgba(20,36,28,.3);cursor:pointer}
+  input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--spruce);border:3px solid #fff;box-shadow:0 1px 4px rgba(20,36,28,.3);cursor:pointer}
+  input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+  .slide-val{font-family:var(--font-d);font-weight:700;font-size:15px;min-width:74px;text-align:right;color:var(--spruce);font-variant-numeric:tabular-nums}
+
+  /* stepper */
+  .step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--bg2)}
+  .step button{width:38px;height:38px;border:0;background:transparent;font-size:19px;cursor:pointer;color:var(--spruce);font-family:var(--font-d)}
+  .step button:hover{background:#e6ede7}
+  .step button:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+  .step span{min-width:34px;text-align:center;font-family:var(--font-d);font-weight:700;font-variant-numeric:tabular-nums}
+  .twin{display:flex;gap:24px;flex-wrap:wrap}
+  .twin .field{flex:1;min-width:150px}
+
+  /* ===== RESULTS ===== */
+  .results{position:sticky;top:18px}
+  .res-top{padding:24px 24px 20px;background:linear-gradient(180deg,#103a2a 0%,#0c2b20 100%);border-radius:var(--r) var(--r) 0 0;color:#eafaf1;position:relative;overflow:hidden}
+  .res-top::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 120% at 90% -10%,rgba(46,158,107,.35),transparent 60%);pointer-events:none}
+  .res-label{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#9fd9bd;font-weight:600}
+  .res-big{font-family:var(--font-d);font-weight:800;letter-spacing:-.03em;line-height:1;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+  .res-big .n{font-size:62px}
+  .res-big .u{font-size:21px;color:#a9ddc4;margin-left:6px;font-weight:600}
+  .res-sub{font-size:13.5px;color:#bfe6d2;position:relative}
+  .verdict{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;position:relative}
+  .verdict .dot{width:8px;height:8px;border-radius:50%}
+
+  /* gauge */
+  .gauge{margin-top:18px;position:relative}
+  .gauge-track{height:9px;border-radius:6px;background:linear-gradient(90deg,#2e9e6b 0%,#9bc34a 28%,#e0a23c 55%,#d75a4a 100%);position:relative}
+  .gauge-mark{position:absolute;top:-6px;width:3px;height:21px;background:#fff;border-radius:2px;transform:translateX(-50%);transition:left .5s cubic-bezier(.22,1,.36,1)}
+  .gauge-mark::after{content:attr(data-v);position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;color:#fff;white-space:nowrap;font-family:var(--font-d)}
+  .gauge-ticks{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:#a9ddc4}
+  .gauge-ticks span{position:relative}
+
+  .res-body{padding:20px 22px 22px}
+  .res-h{font-family:var(--font-d);font-weight:700;font-size:14px;letter-spacing:.02em;color:var(--ink);margin:2px 0 14px;display:flex;align-items:center;justify-content:space-between}
+  .res-h .muted{font-weight:500;font-size:12.5px;color:var(--haze);font-family:var(--font-b)}
+
+  /* donut */
+  .donut-row{display:flex;gap:18px;align-items:center}
+  .donut{flex:0 0 auto}
+  .legend{flex:1;display:flex;flex-direction:column;gap:9px;min-width:0}
+  .leg{display:flex;align-items:center;gap:9px;font-size:13px}
+  .leg .sw{width:11px;height:11px;border-radius:3px;flex:0 0 auto}
+  .leg .nm{color:var(--ink);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .leg .vl{font-weight:600;color:var(--haze);font-variant-numeric:tabular-nums}
+
+  hr.div{border:0;border-top:1px solid var(--line);margin:20px 0}
+
+  /* actions */
+  .act{display:flex;gap:12px;align-items:flex-start;padding:13px;border:1px solid var(--line);border-radius:13px;margin-bottom:10px;cursor:pointer;transition:border-color .15s,background .15s}
+  .act:hover{background:var(--bg2)}
+  .act[data-on="true"]{border-color:var(--moss);background:#effaf3}
+  .act .chk{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);flex:0 0 auto;display:grid;place-items:center;margin-top:1px;transition:.15s}
+  .act[data-on="true"] .chk{background:var(--moss);border-color:var(--moss)}
+  .act .chk svg{opacity:0;transition:.15s}
+  .act[data-on="true"] .chk svg{opacity:1}
+  .act .body{flex:1;min-width:0}
+  .act .tg{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--teal)}
+  .act .lb{font-size:13.8px;color:var(--ink);margin-top:2px}
+  .act .sv{font-family:var(--font-d);font-weight:700;font-size:13.5px;color:var(--spruce);white-space:nowrap;flex:0 0 auto;text-align:right;font-variant-numeric:tabular-nums}
+
+  /* projected */
+  .proj{background:var(--bg2);border-radius:14px;padding:16px 18px;margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .proj .l{font-size:13px;color:var(--haze)}
+  .proj .l b{display:block;font-family:var(--font-d);font-size:13px;color:var(--ink);font-weight:700;margin-bottom:2px}
+  .proj .v{font-family:var(--font-d);font-weight:800;font-size:30px;color:var(--moss);font-variant-numeric:tabular-nums;line-height:1}
+  .proj .v small{font-size:14px;color:var(--haze);font-weight:600;margin-left:3px}
+  .proj .cut{font-size:12.5px;color:var(--moss);font-weight:600;margin-top:3px}
+
+  footer{padding:34px 0 50px;color:var(--haze);font-size:12.5px;max-width:760px}
+  footer a{color:var(--teal)}
+  .note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:12.8px;color:var(--haze);line-height:1.55}
+  .note b{color:var(--ink)}
+
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap brandrow">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="16" cy="16" r="15" fill="#16513a"/>
+        <path d="M16 7c-4 3-6 6-6 9.5C10 20 12.7 23 16 23s6-3 6-6.5C22 13 20 10 16 7z" fill="#2e9e6b"/>
+        <path d="M16 23v-9M16 17l-2.4-2.2M16 15l2.2-2" stroke="#eafaf1" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      Footprint
+    </div>
+    <span class="pill">Carbon Footprint Awareness Platform</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Know it · Track it · Shrink it</div>
+    <h1>Your everyday choices have a <em>weight</em>. Let's measure it.</h1>
+    <p>Answer a few questions about how you travel, power your home, eat and shop. Watch your yearly carbon estimate build live — then get a plan you can actually act on.</p>
+  </section>
+
+  <main class="grid">
+    <!-- INPUTS -->
+    <div class="card panel" id="inputs">
+
+      <div class="sec">
+        <div class="sec-head">
+          <div class="sec-ic" style="background:#1f7a6b">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17l1-5h10l1 5M8 12V8h8v4"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>
+          </div>
+          <div><h3>Getting around</h3><div class="sub">Daily travel on the ground</div></div>
+        </div>
+
+        <div class="field">
+          <label>Your main vehicle</label>
+          <div class="seg" data-group="vehicle">
+            <button data-v="none" aria-pressed="false">None / walk</button>
+            <button data-v="two" aria-pressed="false">Two-wheeler</button>
+            <button data-v="petrol" aria-pressed="true">Car · petrol</button>
+            <button data-v="diesel" aria-pressed="false">Car · diesel</button>
+            <button data-v="ev" aria-pressed="false">Car · electric</button>
+          </div>
+        </div>
+
+        <div class="field" id="carkm-field">
+          <label>Distance you drive / ride <span class="hint">— km per week</span></label>
+          <div class="slide-row">
+            <input type="range" id="carkm" min="0" max="700" step="10" value="150" />
+            <span class="slide-val" id="carkm-val">150 km</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Bus / metro / train <span class="hint">— km per week</span></label>
+          <div class="slide-row">
+            <input type="range" id="transitkm" min="0" max="400" step="10" value="40" />
+            <span class="slide-val" id="transitkm-val">40 km</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head">
+          <div class="sec-ic" style="background:#d75a4a">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5a2.1 2.1 0 0 0-3-3L13 8 4.8 6.2a1 1 0 0 0-.9 1.7l5.4 3.4-2.6 2.6-2.2-.4a.8.8 0 0 0-.7 1.3l2 2.3 2.3 2a.8.8 0 0 0 1.3-.7l-.4-2.2 2.6-2.6 3.4 5.4a1 1 0 0 0 1.7-.9z"/></svg>
+          </div>
+          <div><h3>Flights</h3><div class="sub">Return trips in a typical year</div></div>
+        </div>
+        <div class="twin">
+          <div class="field">
+            <label>Short-haul <span class="hint">under ~3h</span></label>
+            <div class="step" data-step="shortHaul"><button data-d="-1" aria-label="fewer short-haul flights">–</button><span id="shortHaul-val">1</span><button data-d="1" aria-label="more short-haul flights">+</button></div>
+          </div>
+          <div class="field">
+            <label>Long-haul <span class="hint">over ~3h</span></label>
+            <div class="step" data-step="longHaul"><button data-d="-1" aria-label="fewer long-haul flights">–</button><span id="longHaul-val">0</span><button data-d="1" aria-label="more long-haul flights">+</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head">
+          <div class="sec-ic" style="background:#e0823c">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10l8-6 8 6v11"/><path d="M9 21v-6h6v6"/></svg>
+          </div>
+          <div><h3>Home energy</h3><div class="sub">What it takes to run your place</div></div>
+        </div>
+
+        <div class="field">
+          <label>Electricity used <span class="hint">— kWh / month (check a recent bill)</span></label>
+          <div class="slide-row">
+            <input type="range" id="kwh" min="0" max="1200" step="10" value="250" />
+            <span class="slide-val" id="kwh-val">250 kWh</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Where your power comes from</label>
+          <div class="seg" data-group="grid">
+            <button data-v="0.71" aria-pressed="true">India grid</button>
+            <button data-v="0.48" aria-pressed="false">Global avg</button>
+            <button data-v="0.23" aria-pressed="false">Mostly clean</button>
+            <button data-v="0.04" aria-pressed="false">Solar / green</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Cooking gas (LPG) <span class="hint">— cylinders / month</span></label>
+          <div class="step" data-step="lpg"><button data-d="-1" aria-label="fewer cylinders">–</button><span id="lpg-val">1</span><button data-d="1" aria-label="more cylinders">+</button></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head">
+          <div class="sec-ic" style="background:#2e9e6b">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11a7 7 0 0 1 14 0c0 5-4 9-7 9s-7-4-7-9z"/><path d="M12 4V2M12 11c0-2 1-3 3-3"/></svg>
+          </div>
+          <div><h3>What's on your plate</h3><div class="sub">Diet is a bigger lever than most expect</div></div>
+        </div>
+        <div class="field">
+          <div class="seg" data-group="diet">
+            <button data-v="heavy" aria-pressed="false">Meat most meals</button>
+            <button data-v="medium" aria-pressed="true">Meat some days</button>
+            <button data-v="low" aria-pressed="false">Meat rarely</button>
+            <button data-v="veg" aria-pressed="false">Vegetarian</button>
+            <button data-v="vegan" aria-pressed="false">Vegan</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head">
+          <div class="sec-ic" style="background:#6e8ba8">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          </div>
+          <div><h3>Stuff you buy</h3><div class="sub">Clothes, gadgets, furniture, services</div></div>
+        </div>
+        <div class="field">
+          <div class="seg" data-group="lifestyle">
+            <button data-v="low" aria-pressed="false">Minimal · buy little</button>
+            <button data-v="mid" aria-pressed="true">Average</button>
+            <button data-v="high" aria-pressed="false">I shop a lot</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /inputs -->
+
+    <!-- RESULTS -->
+    <div class="card results" id="results" aria-live="polite">
+      <div class="res-top">
+        <div class="res-label">Your estimated footprint</div>
+        <div class="res-big"><span class="n" id="total">0.00</span><span class="u">t CO₂e / yr</span></div>
+        <div class="res-sub" id="compare">—</div>
+        <div class="verdict" id="verdict"><span class="dot"></span><span class="vt">—</span></div>
+
+        <div class="gauge">
+          <div class="gauge-track"><div class="gauge-mark" id="mark" data-v="0t" style="left:0%"></div></div>
+          <div class="gauge-ticks">
+            <span>0</span><span>2t · safe</span><span>4.7t · world</span><span>16t+</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="res-body">
+        <div class="res-h">Where it comes from <span class="muted" id="topcat">—</span></div>
+        <div class="donut-row">
+          <svg class="donut" id="donut" width="118" height="118" viewBox="0 0 42 42" role="img" aria-label="Footprint breakdown by category">
+            <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#eef3ee" stroke-width="6"></circle>
+            <g id="donut-segs" transform="rotate(-90 21 21)"></g>
+            <text id="donut-center" x="21" y="21" text-anchor="middle" dominant-baseline="central" font-family="Bricolage Grotesque" font-weight="800" font-size="7" fill="#14241c">0.0t</text>
+          </svg>
+          <div class="legend" id="legend"></div>
+        </div>
+
+        <hr class="div" />
+
+        <div class="res-h">Your plan to bring it down <span class="muted">tick what you'll try</span></div>
+        <div id="actions"></div>
+
+        <div class="proj">
+          <div class="l"><b>If you do those</b><span id="proj-base">—</span></div>
+          <div style="text-align:right">
+            <div class="v"><span id="proj">0.00</span><small>t/yr</small></div>
+            <div class="cut" id="cut">Pick actions to see your potential</div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /results -->
+  </main>
+
+  <footer>
+    <div class="note">
+      <b>How this is estimated.</b> Figures use widely-cited average emission factors
+      (e.g. ~0.19 kg CO₂e per car-km, grid intensity by region, diet and consumption
+      bands from lifecycle studies) and cover transport, flights, home energy, food and goods —
+      the bulk of a personal footprint. It's a fast awareness estimate, not a certified audit,
+      and real numbers vary with local data. The goal is direction and momentum, not decimals.
+      <br><br>
+      Built for <b>PromptWars: Virtual — Challenge 3</b>. No data leaves your browser.
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---- emission factors (kg CO2e unless noted; outputs in tonnes/yr) ----
+  var KM = { none:0, two:0.090, petrol:0.192, diesel:0.171, ev:0.053 }; // per km
+  var TRANSIT = 0.050;          // per km, blended bus/metro
+  var FLIGHT_SHORT = 0.45;      // t per short-haul return
+  var FLIGHT_LONG  = 2.10;      // t per long-haul return
+  var LPG_CYL = 42.3;           // kg CO2 per 14.2kg cylinder
+  var DIET = { heavy:3.3, medium:2.5, low:1.9, veg:1.7, vegan:1.5 };   // t/yr
+  var GOODS = { low:0.6, mid:1.5, high:2.8 };                          // t/yr
+  var TARGET = 2.0, GLOBAL = 4.7;
+
+  var COLORS = { transport:"#1f7a6b", flights:"#d75a4a", home:"#e0823c", food:"#2e9e6b", goods:"#6e8ba8" };
+  var NAMES  = { transport:"Getting around", flights:"Flights", home:"Home energy", food:"Food", goods:"Stuff you buy" };
+
+  var s = { vehicle:"petrol", carkm:150, transitkm:40, shortHaul:1, longHaul:0,
+            kwh:250, grid:0.71, lpg:1, diet:"medium", lifestyle:"mid", done:{} };
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  function t(x){ return Math.round(x*1000)/1000; } // tonnes, 3dp internal
+
+  function compute(){
+    var transport = (s.carkm*52*KM[s.vehicle] + s.transitkm*52*TRANSIT)/1000;
+    var flights   = s.shortHaul*FLIGHT_SHORT + s.longHaul*FLIGHT_LONG;
+    var home      = (s.kwh*12*s.grid + s.lpg*12*LPG_CYL)/1000;
+    var food      = DIET[s.diet];
+    var goods     = GOODS[s.lifestyle];
+    return { transport:t(transport), flights:t(flights), home:t(home), food:t(food), goods:t(goods) };
+  }
+
+  function fmt(x){ // tonnes -> friendly
+    if (x >= 1) return x.toFixed(2)+" t";
+    return Math.round(x*1000)+" kg";
+  }
+
+  function buildActions(e){
+    var a = [];
+    if (s.longHaul>0)  a.push({id:"lh", tag:"Travel", lb:"Take one fewer long-haul return flight", save:FLIGHT_LONG});
+    if (s.shortHaul>0) a.push({id:"sh", tag:"Travel", lb:"Swap a short-haul flight for rail or bus", save:FLIGHT_SHORT*0.9});
+    if (e.transport>0.25 && (s.vehicle==="petrol"||s.vehicle==="diesel")){
+      a.push({id:"shift", tag:"Transport", lb:"Move ~30% of car trips to transit, cycle or walk", save:e.transport*0.30});
+      a.push({id:"ev", tag:"Transport", lb:"Switch your car to electric", save:e.transport*0.65});
+    }
+    if (e.home>0.4){
+      if (s.grid>0.2) a.push({id:"green", tag:"Home", lb:"Move to a green tariff or rooftop solar", save:(s.kwh*12*(s.grid-0.04))/1000});
+      a.push({id:"eff", tag:"Home", lb:"Trim power use 15% — LEDs, efficient AC, standby off", save:(s.kwh*12*s.grid)/1000*0.15});
+    }
+    if (s.diet==="heavy"||s.diet==="medium") a.push({id:"mf", tag:"Food", lb:"Go meat-free three days a week", save:0.45});
+    if (s.diet==="heavy") a.push({id:"veg", tag:"Food", lb:"Shift to a mostly vegetarian diet", save:DIET.heavy-DIET.veg});
+    if (s.lifestyle==="high") a.push({id:"buy", tag:"Goods", lb:"Buy second-hand & repair — 25% fewer new things", save:GOODS.high*0.25});
+    if (s.lifestyle!=="low") a.push({id:"less", tag:"Goods", lb:"Skip one impulse purchase a month", save:0.2});
+    // keep the meaningful ones, biggest first
+    a = a.filter(function(x){ return x.save>0.04; }).sort(function(p,q){ return q.save-p.save; }).slice(0,6);
+    return a;
+  }
+
+  function polar(pct){ var ang=2*Math.PI*pct-Math.PI/2; return [21+15.9155*Math.cos(ang),21+15.9155*Math.sin(ang)]; }
+
+  function render(){
+    var e = compute();
+    var keys = ["transport","flights","home","food","goods"];
+    var total = keys.reduce(function(a,k){ return a+e[k]; },0);
+    total = Math.round(total*100)/100;
+
+    // hero number
+    $("total").textContent = total.toFixed(2);
+    $("donut-center").textContent = total.toFixed(1)+"t";
+
+    // comparison + verdict
+    var vsTarget = (total/TARGET);
+    $("compare").innerHTML = "That's " + (total/GLOBAL).toFixed(1) + "× the world average and " +
+                             vsTarget.toFixed(1) + "× the 2-tonne climate-safe target.";
+    var v = $("verdict"), dot=v.querySelector(".dot"), vt=v.querySelector(".vt"), col, txt;
+    if (total<=2.5){ col="#39d98a"; txt="On track for a climate-safe lifestyle"; }
+    else if (total<=5){ col="#ffd166"; txt="Around the global average — room to trim"; }
+    else { col="#ff8f7a"; txt="Heavy — a few big swaps go a long way"; }
+    dot.style.background=col; vt.textContent=txt; v.style.background="rgba(255,255,255,.08)"; v.style.color="#eafaf1";
+
+    // gauge (cap at 16)
+    var pos = Math.min(total,16)/16*100;
+    var mk=$("mark"); mk.style.left=pos+"%"; mk.setAttribute("data-v", total.toFixed(1)+"t");
+
+    // donut
+    var g=$("donut-segs"); g.innerHTML="";
+    var acc=0;
+    if(total>0){
+      keys.forEach(function(k){
+        var frac=e[k]/total; if(frac<=0) return;
+        var len=frac*100, gap=acc;
+        var c=document.createElementNS("http://www.w3.org/2000/svg","circle");
+        c.setAttribute("cx","21"); c.setAttribute("cy","21"); c.setAttribute("r","15.9155");
+        c.setAttribute("fill","none"); c.setAttribute("stroke",COLORS[k]); c.setAttribute("stroke-width","6");
+        c.setAttribute("stroke-dasharray",len.toFixed(3)+" "+(100-len).toFixed(3));
+        c.setAttribute("stroke-dashoffset",(-gap).toFixed(3));
+        g.appendChild(c); acc+=len;
+      });
+    }
+
+    // legend + top category
+    var leg=$("legend"); leg.innerHTML="";
+    var sorted=keys.slice().sort(function(a,b){ return e[b]-e[a]; });
+    sorted.forEach(function(k){
+      var pct = total>0 ? Math.round(e[k]/total*100) : 0;
+      var row=document.createElement("div"); row.className="leg";
+      row.innerHTML='<span class="sw" style="background:'+COLORS[k]+'"></span>'+
+                    '<span class="nm">'+NAMES[k]+'</span>'+
+                    '<span class="vl">'+fmt(e[k])+' · '+pct+'%</span>';
+      leg.appendChild(row);
+    });
+    $("topcat").textContent = total>0 ? ("Biggest: "+NAMES[sorted[0]]) : "";
+
+    // actions
+    var acts=buildActions(e), wrap=$("actions"); wrap.innerHTML="";
+    var saved=0;
+    acts.forEach(function(ac){
+      var on=!!s.done[ac.id]; if(on) saved+=ac.save;
+      var d=document.createElement("div");
+      d.className="act"; d.setAttribute("data-on",on?"true":"false"); d.setAttribute("role","button");
+      d.setAttribute("tabindex","0"); d.setAttribute("aria-pressed",on?"true":"false");
+      d.innerHTML='<span class="chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>'+
+                  '<span class="body"><span class="tg">'+ac.tag+'</span><span class="lb">'+ac.lb+'</span></span>'+
+                  '<span class="sv">−'+fmt(ac.save)+'</span>';
+      function toggle(){ s.done[ac.id]=!s.done[ac.id]; render(); }
+      d.addEventListener("click",toggle);
+      d.addEventListener("keydown",function(ev){ if(ev.key===" "||ev.key==="Enter"){ ev.preventDefault(); toggle(); }});
+      wrap.appendChild(d);
+    });
+
+    // projected
+    var proj=Math.max(0,total-saved);
+    $("proj").textContent=proj.toFixed(2);
+    $("proj-base").textContent="from "+total.toFixed(2)+" t/yr today";
+    if(saved>0){
+      var pctCut=total>0?Math.round(saved/total*100):0;
+      $("cut").textContent="−"+fmt(saved)+" a year · "+pctCut+"% lighter";
+    } else {
+      $("cut").textContent="Pick actions to see your potential";
+    }
+  }
+
+  // ---- wire up controls ----
+  function bindSeg(group, key, isNum){
+    document.querySelectorAll('[data-group="'+group+'"] button').forEach(function(b){
+      b.addEventListener("click",function(){
+        document.querySelectorAll('[data-group="'+group+'"] button').forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+        b.setAttribute("aria-pressed","true");
+        s[key]= isNum ? parseFloat(b.dataset.v) : b.dataset.v;
+        if(key==="vehicle"){ $("carkm-field").style.opacity = (s.vehicle==="none")?".45":"1"; }
+        s.done={}; render();
+      });
+    });
+  }
+  bindSeg("vehicle","vehicle",false);
+  bindSeg("grid","grid",true);
+  bindSeg("diet","diet",false);
+  bindSeg("lifestyle","lifestyle",false);
+
+  function bindRange(id,key,unit){
+    var el=$(id), out=$(id+"-val");
+    el.addEventListener("input",function(){ s[key]=parseFloat(el.value); out.textContent=el.value+" "+unit; s.done={}; render(); });
+  }
+  bindRange("carkm","carkm","km");
+  bindRange("transitkm","transitkm","km");
+  bindRange("kwh","kwh","kWh");
+
+  document.querySelectorAll("[data-step]").forEach(function(st){
+    var key=st.dataset.step, out=$(key+"-val");
+    st.querySelectorAll("button").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        var d=parseInt(btn.dataset.d,10);
+        s[key]=Math.max(0,Math.min(30, s[key]+d));
+        out.textContent=s[key]; s.done={}; render();
+      });
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
